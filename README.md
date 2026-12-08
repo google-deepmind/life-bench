@@ -1,7 +1,8 @@
 <h2 align="center">Life-Bench: A Benchmark and Knowledge Graph Framework for Multimodal Personalization Beyond Concept Recognition</h2>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2602.19001"><img src="https://img.shields.io/badge/arXiv-2602.19001-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2602.19001"><img src="https://img.shields.io/badge/arXiv-2602.19001-b31b1b.svg" alt="arXiv">  </a>
+  <a><img src="https://img.shields.io/badge/WSDM%202027-Accepted-lightgrey.svg" alt="WSDM 2027 Accepted"></a>
   <a href="https://huggingface.co/datasets/google/life-bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Dataset-yellow.svg" alt="Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-Apache%202.0-green.svg" alt="Code License"></a>
   <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode"><img src="https://img.shields.io/badge/Data-CC--BY--SA--4.0-lightgrey.svg" alt="Data License"></a>
@@ -91,7 +92,8 @@ google/life-bench/
 ├── questions/
 │   ├── <task>.jsonl                     #   10 task files + 3 `<task>_easy.jsonl` files
 │   └── images/*.jpg                     #   375 query images
-└── metadata/statistics.json
+├── metadata/statistics.json
+└── dev/                                 # Development split (40 Vaccounts, no questions)
 ```
 
 ```python
@@ -122,6 +124,11 @@ The `history` (`events/metadata.jsonl`) and `concepts` (`concepts/{vaccount}/con
 In addition to the 11,811 questions in the Tasks table, we additionally provide 1,647 single-hop direct concept recognition questions (139 for Text Concept QA, 1,032 for Visual Concept Recognition, and 476 for Concept VQA) as diagnostic baselines to monitor model fallback, bringing the total released benchmark to 13,458 QA pairs. These are excluded from the primary evaluation because all evaluated retrieval approaches already near-saturate on single-hop concept lookup, limiting their discriminative value for method comparison; they are instead provided as a diagnostic set for verifying that more complex personalization methods do not regress on basic entity recognition.
 
 They are stored separately with the `task` values `text_concept_qa_easy`, `visual_concept_recognition_easy`, and `concept_vqa_easy` (files `questions/<task>_easy.jsonl`). Results on Life-Bench should be reported on the 11,811 questions in the Tasks table.
+
+### Development Split
+
+We additionally release a development split of 40 Vaccounts (166 concepts, 1,537 events, 10,527 historical images) under `dev/` on Hugging Face. It contains no questions and is intended for method development (e.g., tuning retrieval or indexing on personal context); results on Life-Bench must be reported on the benchmark questions above. See the [dataset card](https://huggingface.co/datasets/google/life-bench#development-split) for the layout and loading snippet.
+
 
 ## Installation
 
